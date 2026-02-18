@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>6 Meses ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: url("fundo.jpeg") no-repeat center center fixed;
+    background-size: cover;
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+/* Tela inicial */
+#entrada{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:linear-gradient(135deg,#ff4e8a,#ff9ecf);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:30px;
+    cursor:pointer;
+    z-index:10;
+}
+
+/* Container */
+.container{
+    padding:80px 20px;
+}
+
+/* Título */
+h1{
+    font-size:45px;
+    animation: brilho 2s infinite alternate;
+}
+
+@keyframes brilho{
+    from{ text-shadow:0 0 10px white; }
+    to{ text-shadow:0 0 30px white; }
+}
+
+/* Imagem */
+.foto{
+    width:250px;
+    border-radius:20px;
+    margin:20px 0;
+    box-shadow:0 0 20px rgba(255,255,255,0.8);
+    transition:0.4s;
+}
+
+.foto:hover{
+    transform:scale(1.05);
+}
+
+/* Botões */
+button{
+    margin:8px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4e8a;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#ffe6f2;
+}
+
+/* Carta */
+#carta{
+    max-width:700px;
+    margin:20px auto;
+    font-size:18px;
+    line-height:1.6;
+    border-top:1px solid white;
+    padding-top:15px;
+    font-family: "Georgia", serif;
+}
+
+/* Corações */
+.coracao{
+    position:absolute;
+    animation: subir 6s linear infinite;
+}
+
+@keyframes subir{
+    from{ transform:translateY(100vh); opacity:1; }
+    to{ transform:translateY(-10vh); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="entrada" onclick="iniciar()">
+    💖 Clique Aqui ! ! ! 💖
+</div>
+
+<div class="container">
+    <h1>Feliz 6 Meses ❤️</h1>
+
+    <img src="foto.jpeg" class="foto">
+
+    <p>Você é o amor da minha vida :3</p>
+    <p id="contador"></p>
+
+    <button onclick="mensagem()">💌 Mensagem</button>
+    <button onclick="mostrarCarta()">💖 Ler Carta</button>
+    <button onclick="surpresa()">🎁 Surpresa</button>
+
+    <div id="carta"></div>
+</div>
+
+<script>
+
+// DATA 
+var dataInicio = new Date(2025,7,18);
+
+function atualizarContador(){
+    var agora = new Date();
+    var diferenca = agora - dataInicio;
+
+    var dias = Math.floor(diferenca / (1000*60*60*24));
+    var horas = Math.floor(diferenca / (1000*60*60)) % 24;
+    var minutos = Math.floor(diferenca / (1000*60)) % 60;
+
+    document.getElementById("contador").innerHTML =
+    "Estamos juntos há " + dias + " dias, " + horas + " horas e " + minutos + " minutos 🔥💝";
+}
+
+setInterval(atualizarContador, 1000);
+atualizarContador();
+
+function mensagem(){
+    alert("Eu te amo muitooooo meu amor 💕✨");
+}
+
+function mostrarCarta(){
+    var texto = "Eu nao sou muito bom escrevendo pra voce mas eu quero que saiba que eu gostaria de ter feito esse site inteiro sem ajuda, mas eu acabei nao aprendendo muito a fazer site. Esquecendo isso um pouco eu queria dizer que 6 meses do seu lado é muito pouco pra o que eu quero passar com voce. Por mim passariamos anos e milhares de anos 🔥🔥. Esses foram com certeza os melhores 6 meses com a mulher mais perfeita desse mundo. Eu sei que nao tenho sido muito legal com voce, sempre te estressando mas é porque eu te amo amor, e no fundo do meu coração eu sempre quero te fazer rir. Nao sei o que eu faria sem voce. Nossas brincadeiras e nosso amor tem que continuar ta bom :( Eu te amo muito e quero passar o resto da minha vida jogando adopt me com voce, te fazer rir muito e ser feliz o maximo que eu puder. Eu te amo muito minha linda 😽😍";
+    
+    var i = 0;
+    var carta = document.getElementById("carta");
+    carta.innerHTML = "";
+    
+    var intervalo = setInterval(function(){
+        carta.innerHTML += texto.charAt(i);
+        i++;
+        if(i >= texto.length){
+            clearInterval(intervalo);
+        }
+    }, 25);
+}
+
+function surpresa(){
+    alert("Em breve te darei um presente melhor que esse tabom😼😼");
+}
+
+function iniciar(){
+    document.getElementById("entrada").style.display = "none";
+}
+
+function criarCoracao(){
+    var coracao = document.createElement("div");
+    coracao.innerHTML = "❤️";
+    coracao.className = "coracao";
+    coracao.style.left = Math.random() * 100 + "vw";
+    coracao.style.fontSize = (Math.random()*20 + 20) + "px";
+    document.body.appendChild(coracao);
+
+    setTimeout(function(){
+        coracao.remove();
+    }, 6000);
+}
+
+setInterval(criarCoracao, 500);
+
+document.addEventListener("click", function(e){
+    var coracao = document.createElement("div");
+    coracao.innerHTML = "💖";
+    coracao.style.position = "absolute";
+    coracao.style.left = e.pageX + "px";
+    coracao.style.top = e.pageY + "px";
+    coracao.style.fontSize = "25px";
+    document.body.appendChild(coracao);
+
+    setTimeout(function(){
+        coracao.remove();
+    },1000);
+});
+
+</script>
+
+</body>
+</html>
